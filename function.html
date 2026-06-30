@@ -1,0 +1,77 @@
+<script>
+    // 함수 선언 방법
+
+    // 일반적인 방법
+    function aaa() {
+        console.log('aaa');
+    }
+
+    // 변수에 익명함수 대입
+    // let bbb = function() {
+    //     console.log('bbb');
+    // }
+
+    // 화살표 함수
+    let bbb = () => console.log('bbb');
+    bbb();
+
+    // 즉시 실행 함수
+    // 선언과 동시에 실행
+    (function ccc() {
+        console.log('ccc');
+    })();
+
+    // 내부 함수 -> 함수 안에 함수
+    // 예)
+    // 라이브러리(A가 만든)
+    function loan() {
+        console.log('대출 실행');
+    }
+    // B가 모르고 함수를 다시 정의
+    // 함수 안에 함수 정의
+    function loanByB() {
+        function loan() {
+            console.log('대출 미실행');
+        }
+        loan(); // B가 실행
+    }
+    loanByB();
+
+    // 이미 돌아가는 실행코드
+    loan();
+
+    // callback: 함수를 매개변수로 전달
+    function vehicle(f) {
+        f() // 매개변수를 실행
+    }
+    function bus() {
+        console.log('버스가 달린다.');
+    }
+
+    // vehicle함수를 실행할 때 매개변수로 bus함수를 전달
+    vehicle(bus); // 일반 함수를 콜백으로
+    vehicle(function(){ // 익명 함수를 콜백으로
+        console.log('택시가 달린다.');
+    });
+    vehicle(()=>console.log('트럭이 달린다.')); // 화살표 함수를 콜백으로
+
+    // 매개 변수(콜백, 간격)
+    // setInterval(()=>console.log(1), 1000);
+
+    // 클로저 (closure)
+    // 독립적인(별도의) 스코프를 가진 함수
+    // 내부 함수 사용
+    function test(name) {
+        let text='안녕 ' + name; // 지역변수(함수 안에서만 사용 가능)
+        return function() {
+            return text;
+        }
+    }
+    // console.log(text); // 에러(지역변수라서)
+    let t = test('홍길동');
+    let t2 = test('김길동');
+    console.log(t());
+    console.log(t2());
+
+
+</script>
