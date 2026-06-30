@@ -1,0 +1,19 @@
+<script>
+    let a = 3;
+    let b = 2;
+    let c = a / b;
+    console.log(c);
+
+    let a2 = '3';
+    console.log(a == a2); // 값이 같으면 true(자동 형변환 일어남)
+    console.log(a === a2); // 값도 같고, 타입도 같아야 true
+
+    function test() {
+        console.log('함수실행');
+        return true;
+    }
+
+    console.log(1 == 2 && test()); // 이미 왼쪽이 false이므로 함수는 실행되지 않음
+    // &&가 아닌 &를 쓰면 비트연산자여서 함수가 실행됨
+
+</script>
