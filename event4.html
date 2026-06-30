@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <ul>
+        <li><a href="#" class="green">Green</a></li>
+        <li><a href="#">Orange</a></li>
+        <li><a href="#">Purple</a></li>
+    </ul>
+
+    <div id="result">111</div>
+
+    <script>
+        window.onload = function () {
+            document.querySelector('.green').addEventListener('click', ()=>{
+                document.querySelector('#result').style.backgroundColor='green';
+            });
+            document.querySelector('.green').addEventListener('click', ()=>{
+               console.log('green'); 
+            });
+            
+        }
+
+    </script>
+</body>
+
+</html>
