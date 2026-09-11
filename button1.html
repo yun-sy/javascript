@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #wrap {
+            width: 500px;
+            margin: 0 auto;
+        }
+        #wrap > div {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .disabled {
+            color: #ccc;
+            background-color: #f0f0f0;
+            border: 1px solid #007bff;
+        }
+        .enabled {
+            color: #fff;
+            background-color: #007bff;
+            border: 1px solid #007bff;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const checkbox = document.querySelector('#agree');
+            const proceedButton = document.querySelector('#proceed');
+
+            checkbox.addEventListener('change', function(){
+                if (this.checked) {
+                    proceedButton.classList.remove('disabled');
+                    proceedButton.classList.add('enabled');
+                    proceedButton.disabled = false;
+                } else {
+                    proceedButton.classList.remove('enabled');
+                    proceedButton.classList.add('disabled');
+                    proceedButton.disabled = true;
+                }
+            });
+        });
+    </script>
+
+</head>
+
+<body>
+    <div id="wrap">
+        <div>
+            <input type="checkbox" id="agree">필수 항목 동의
+        </div>
+        <div>
+            <button id="proceed">다음으로 진행</button>
+        </div>
+    </div>
+
+</body>
+
+</html>

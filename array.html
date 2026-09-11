@@ -1,0 +1,11 @@
+<script>
+    let arr = [1,2,3,4,5];
+    arr.forEach(function(v,i) {
+        console.log('값:', v, '인덱스:',i);
+    });
+    for (let i = 0; i < arr.length; i++){
+        console.log('값:', arr[i], '인덱스:', i);
+    };
+    let arr2 = arr.filter((v,i) => v % 2 == 0 ? true : false);
+    console.log(arr2);
+</script>

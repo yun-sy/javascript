@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>요소 생성/삽입/제거 실습</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #parent {
+            border: 2px solid #1e88e5;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .new {
+            color: #d81b60;
+        }
+
+        ul li {
+            padding: 2px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>컨테이너</h3>
+    <div id="before-marker">[시작 기준 형제]</div>
+    <div id="parent">
+        <h4 id="target">내부 타겟(h4)</h4>
+        <ul id="list">
+            <li>기존 1</li>
+            <li>기존 2</li>
+        </ul>
+    </div>
+    <div id="after-marker">[끝 기준 형제]</div>
+
+    <hr>
+    <button id="append">append (list 마지막 자식)</button>
+    <button id="prepend">prepend (list 첫 자식)</button>
+    <button id="after">after (target 뒤 형제)</button>
+    <button id="before">before (target 앞 형제)</button>
+    <button id="empty">list.empty() (자식 모두 제거)</button>
+    <button id="remove">parent.remove() (자신 제거)</button>
+    <button id="detach">첫 li detach → 다시 append</button>
+    <button id="clone">list를 복제해 뒤에 붙이기</button>
+    <button id="reset">초기화(새로고침)</button>
+
+    <script>
+        $(function () {
+            var counter = 1;
+            function makeItem() {
+                // 생성 + 텍스트 + 클래스 체이닝
+                return $("<li>").text("새 항목 " + (counter++)).addClass("new");
+            }
+
+            $("#append").on("click", function () {
+                $("#list").append(makeItem());
+            });
+            $("#prepend").on("click", function () {
+                $("#list").prepend(makeItem());
+            });
+            $("#after").on("click", function () {
+                $("#target").after($("<p>").text("target 뒤 형제").addClass("new"));
+            });
+            $("#before").on("click", function () {
+                $("#target").before($("<p>").text("target 앞 형제").addClass("new"));
+            });
+            $("#empty").on("click", function () {
+                $("#list").empty(); // list 자신은 남고 자식만 제거
+            });
+            $("#remove").on("click", function () {
+                $("#parent").remove(); // 컨테이너 자체가 사라짐
+            });
+
+            var $detached = null;
+            $("#detach").on("click", function () {
+                if (!$detached) {
+                    $detached = $("#list li:first").detach();
+                    alert("첫 li를 DOM에서 떼어냈습니다. 다시 누르면 재삽입됩니다.");
+                } else {
+                    $("#list").append($detached);
+                    $detached = null;
+                }
+            });
+            $("#clone").on("click", function () {
+                var $cloned = $("#list").clone(true); // 이벤트까지 복제
+                $("#parent").append($cloned);
+            });
+            $("#reset").on("click", function () {
+                location.reload();
+            });
+        });</script>
+</body>
+
+</html>

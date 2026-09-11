@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        window.onload = function () {
+            document.querySelector("#btn").onclick = function () {
+                window.open("date.html", "", "width=500, height=500");
+            }
+            document.querySelector("div").onclick = function () {
+                location.href = 'http://naver.com';
+            }
+        }
+
+
+
+    </script>
+</head>
+
+<body>
+    <button id="btn">팝업</button>
+    <div style="cursor:pointer">네이버로 이동</div>
+</body>
+
+</html>

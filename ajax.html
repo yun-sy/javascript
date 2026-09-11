@@ -1,0 +1,50 @@
+<script>
+    /*
+    AJAX (Asynchronized Javascript And Xml)
+    Asynchronized: 비동기, 동기적이지 않은
+    -> 웹에서 비동기 통신
+
+    sync(싱크): 순서/절차/차례대로
+    async
+    */
+
+    let req = new XMLHttpRequest();
+    req.open('get', 'https://jsonplaceholder.typicode.com/posts');
+    req.send();  // 서버에 요청
+
+    console.log(req.response);
+
+    // 응답후에 출력
+    req.onreadystatechange = function () {
+        // console.log(this.readyState);
+        if (this.readyState == 4) {
+            // console.log(req.response);
+        }
+    };
+
+    // Promise: 응답(끝)까지 기다려야할 때
+    function ajax(method, url) {
+
+        return new Promise(function(resolve, reject) {
+            let r = new XMLHttpRequest();
+            r.open(method, url);
+            r.send();
+            r.onreadystatechange = function() {
+                if (this.readyState == 4) {
+                    resolve(JSON.parse(r.response));
+                }
+            };
+        });
+    }
+    // 콜백으로 처리
+    ajax('get', 'https://jsonplaceholder.typicode.com/posts').then(function(response) {
+        console.log(response);
+    });
+
+    // 리턴값으로 처리
+    async function request(method, url) {
+        const response = await ajax(method, url);
+        console.log(response);
+    }
+    request('get', 'https://jsonplaceholder.typicode.com/posts');
+</script>

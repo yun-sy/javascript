@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>마우스 이벤트 실습</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #outer { width: 280px; padding: 30px; background: #e0f7fa; }
+        #inner { width: 160px; padding: 20px; background: #80deea; }
+        .active { outline: 3px solid #d32f2f; }
+        #log { height: 120px; overflow-y: auto; border: 1px solid #ccc; padding: 6px; font-family: monospace; }</style>
+</head>
+<body>
+    <button id="clickBtn">클릭 / 더블클릭 해보기</button>
+
+    <div id="outer">
+        outer
+        <div id="inner">inner (outer의 자식)</div>
+    </div>
+
+    <div id="log"></div>
+    <button id="clear">로그 초기화</button>
+
+    <script>
+    $(function() {
+        function log(msg) {
+            $("#log").prepend("<div>" + new Date().toLocaleTimeString() + " " + msg + "</div>");
+        }
+
+        $("#clickBtn")
+            .on("click", function() { log("click"); })
+            .on("dblclick", function() { log("dblclick"); });
+
+        // hover = mouseenter + mouseleave (자식 진입 시 재발생 X)
+        $("#outer").hover(
+            function() { $(this).addClass("active"); log("outer mouseenter"); },
+            function() { $(this).removeClass("active"); log("outer mouseleave"); }
+        );
+
+        // over/out은 버블링 — inner 진입 시 outer에서도 out/over가 찍힘
+        $("#outer")
+            .on("mouseover", function(e) { log("outer mouseover (target=" + e.target.id + ")"); })
+            .on("mouseout",  function(e) { log("outer mouseout  (target=" + e.target.id + ")"); });
+
+        $("#clear").on("click", function() { $("#log").empty(); });
+    });</script>
+</body>
+</html>

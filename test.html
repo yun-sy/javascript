@@ -1,0 +1,27 @@
+<script>
+    function double (num) {
+        setTimeout(()=>{
+            const doubleNum = num * 2;
+            console.log(doubleNum);
+        }, 1000);
+    }
+
+    // double(10,(res) => {
+    //     console.log(res);
+    // });
+    
+    // console.log("마지막");
+    const promise = new Promise( (resolve, reject) => {
+            setTimeout(() => {
+                console.log("안녕");
+                resolve("성공");
+            }, 500);
+        
+    });
+
+    promise.then((res) => {
+        console.log(res);
+    }).catch((err) => {
+        console.log(res);
+    });
+</script>

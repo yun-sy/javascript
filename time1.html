@@ -1,0 +1,18 @@
+<script>
+    let now = new Date();
+    document.write("현재 시각은 " + now);
+
+    // 생성자 함수
+    function Student(name) {
+        // let n = name;
+        this.n = name;
+        this.study = function() {
+            console.log(this.n + '야, 공부하자');
+        }
+    }
+
+    let s = new Student('홍길동');
+    console.log(typeof(s));
+    console.log(s.n);
+    s.study();
+</script>

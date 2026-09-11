@@ -1,0 +1,17 @@
+<script>
+    let date = new Date();
+    console.log(date);
+
+    console.log(date.getFullYear());
+    console.log(date.getMonth()+1);
+    console.log(date.getDate());
+    console.log(date.getTime());
+
+    let dday = new Date('2026-11-18');
+    let diff = dday.getTime() - date.getTime();
+    let day = Math.trunc(diff / (1000 * 60 * 60 * 24 ));
+    console.log('수료일까지 남은 일수:', day);
+
+</script>
+<button onclick="window.close();">닫기</button>
+<a href = "javascript:window.close();">닫기</a>

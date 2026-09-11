@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>기본 선택자 실습</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .highlight { background: yellow; }
+        .demo { padding: 10px; margin: 4px; border: 1px solid #ccc; }
+        .intro { color: navy; }</style>
+</head>
+<body>
+    <h1 class="intro">제목 H1</h1>
+    <h2 class="intro">제목 H2</h2>
+    <div id="box1" class="demo">ID가 box1 인 div</div>
+    <div class="demo">일반 div</div>
+    <p class="demo">p 태그</p>
+
+    <button id="btnAll">전체 선택 (*)</button>
+    <button id="btnTag">태그 선택 (div)</button>
+    <button id="btnId">ID 선택 (#box1)</button>
+    <button id="btnClass">클래스 선택 (.demo)</button>
+    <button id="btnMulti">다중 선택 (h1, h2, .intro)</button>
+    <button id="btnReset">초기화</button>
+
+    <p>선택된 요소 수: <span id="count">0</span></p>
+
+    <script>
+    $(function() {
+        function reset() {
+            $("*").removeClass("highlight");
+        }
+        $("#btnAll").on("click", function() {
+            reset();
+            $("#count").text($("body *").length + " (body 하위 전체)");
+        });
+        $("#btnTag").on("click", function() {
+            reset();
+            var $div = $("div");
+            $div.addClass("highlight");
+            $("#count").text($div.length);
+        });
+        $("#btnId").on("click", function() {
+            reset();
+            $("#box1").addClass("highlight");
+            $("#count").text($("#box1").length);
+        });
+        $("#btnClass").on("click", function() {
+            reset();
+            var $d = $(".demo");
+            $d.addClass("highlight");
+            $("#count").text($d.length);
+        });
+        $("#btnMulti").on("click", function() {
+            reset();
+            var $m = $("h1, h2, .intro");
+            $m.addClass("highlight");
+            $("#count").text($m.length);
+        });
+        $("#btnReset").on("click", function() {
+            reset();
+            $("#count").text(0);
+        });
+    });</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>show/hide/toggle 실습</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #box { width: 180px; height: 100px; background: #4fc3f7; padding: 10px; color: white; }</style>
+</head>
+<body>
+    <div id="box">샘플 박스</div>
+    <button id="show">show()</button>
+    <button id="hide">hide()</button>
+    <button id="toggle">toggle()</button>
+    <button id="toggleAnim">toggle(300) + 콜백</button>
+
+    <script>
+    $(function() {
+        $("#show").on("click", function() { $("#box").show(); });
+        $("#hide").on("click", function() { $("#box").hide(); });
+        $("#toggle").on("click", function() { $("#box").toggle(); });
+        $("#toggleAnim").on("click", function() {
+            $("#box").toggle(300, function() {
+                alert("토글 완료 — 현재 표시? " + $(this).is(":visible"));
+            });
+        });
+    });</script>
+</body>
+</html>

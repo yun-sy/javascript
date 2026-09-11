@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>클래스 조작 실습</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #box { padding: 20px; margin: 10px 0; border: 1px solid #888; }
+        .highlight { background: yellow; }
+        .active { color: red; font-weight: bold; }
+        li.item-0 { color: #e53935; }
+        li.item-1 { color: #1e88e5; }
+        li.item-2 { color: #43a047; }</style>
+</head>
+<body>
+    <div id="box">샘플 박스</div>
+    <ul id="list">
+        <li>항목 A</li>
+        <li>항목 B</li>
+        <li>항목 C</li>
+    </ul>
+
+    <button id="add">addClass('highlight')</button>
+    <button id="remove">removeClass('highlight')</button>
+    <button id="toggle">toggleClass('active')</button>
+    <button id="check">hasClass('active')?</button>
+    <button id="index">li에 index 기반 클래스</button>
+    <p id="out"></p>
+
+    <script>
+    $(function() {
+        $("#add").on("click", function() {
+            $("#box").addClass("highlight");
+        });
+        $("#remove").on("click", function() {
+            $("#box").removeClass("highlight");
+        });
+        $("#toggle").on("click", function() {
+            $("#box").toggleClass("active");
+        });
+        $("#check").on("click", function() {
+            $("#out").text("active 포함? " + $("#box").hasClass("active"));
+        });
+        $("#index").on("click", function() {
+            $("#list li").addClass(function(i) {
+                return "item-" + i; // item-0, item-1, item-2
+            });
+        });
+    });</script>
+</body>
+</html>

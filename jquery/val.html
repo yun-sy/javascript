@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>val() 실습</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <label>이름: <input type="text" id="username" value="홍길동"></label><br>
+    <label>도시:
+        <select id="city">
+            <option value="seoul">서울</option>
+            <option value="busan" selected>부산</option>
+            <option value="daegu">대구</option>
+        </select>
+    </label>
+
+    <div>
+        <button id="read">값 읽기</button>
+        <button id="write">이름을 "이몽룡"으로 설정</button>
+        <button id="readCity">도시 코드 읽기</button>
+        <button id="setCity">도시를 "대구"로 설정</button>
+    </div>
+    <pre id="out"></pre>
+
+    <script>
+    $(function() {
+        $("#read").on("click", function() {
+            $("#out").text("이름: " + $("#username").val());
+        });
+        $("#write").on("click", function() {
+            $("#username").val("이몽룡");
+            $("#out").text("설정 완료");
+        });
+        $("#readCity").on("click", function() {
+            $("#out").text("도시 코드: " + $("#city").val());
+        });
+        $("#setCity").on("click", function() {
+            $("#city").val("daegu");
+            $("#out").text("도시를 대구로 설정");
+        });
+    });</script>
+</body>
+</html>

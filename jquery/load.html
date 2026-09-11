@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>문서 준비 이벤트 실습</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // (1) head에서 즉시 실행 — 아직 body가 없음
+        console.log("[즉시 실행] #target 개수:", $("#target").length);
+
+        // (2) ready: DOM 생성 완료 시점
+        $(document).ready(function() {
+            console.log("[ready] #target 개수:", $("#target").length);
+        });
+
+        // (3) ready 단축형 — (2)와 동일
+        $(function() {
+            console.log("[$(fn) 단축형] #target 텍스트:", $("#target").text());
+        });
+
+        // (4) window load: 이미지/CSS까지 모두 로드된 시점
+        $(window).on("load", function() {
+            console.log("[window load] 이미지 높이:", $("#pic").height());
+        });</script>
+</head>
+<body>
+    <p id="target">준비 완료!</p>
+    <img id="pic" src="https://picsum.photos/200/120" alt="sample">
+    <p>콘솔(F12)을 열어 네 시점의 로그 순서를 비교하세요.</p>
+</body>
+</html>
